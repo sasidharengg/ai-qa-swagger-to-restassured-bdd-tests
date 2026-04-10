@@ -1,0 +1,21 @@
+# Maven
+target/
+*.class
+*.jar
+
+# Generated output (never commit AI-generated test files)
+generated-tests/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.suo
+*.user
+
+# Local config with real API keys — never commit
+config.local.properties
+
+# OS
+.DS_Store
+Thumbs.db
