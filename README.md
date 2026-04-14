@@ -3,7 +3,7 @@
 A collection of working POCs demonstrating **Agentic AI applied to QA and Test Automation**.  
 Each folder under `poc/` maps to a LinkedIn post with a live demo.
 
-**Stack:** Java 17 + Maven · Python · Gemini API  
+**Stack:** Java 11 + Maven · Python · Gemini API  
 **Author:** Sasidhar Nagandla
 
 ---
@@ -12,7 +12,7 @@ Each folder under `poc/` maps to a LinkedIn post with a live demo.
 
 | # | Topic | Stack | Post |
 |---|-------|-------|------|
-| 01 | [OpenAPI → REST Assured Test Generator](poc/day-01-openapi-test-generator/) | Java + Gemini | 🔲 |
+| 01 | [OpenAPI → BDD/TDD Test Generator](poc/day-01-openapi-test-generator/) | Java + Gemini | 🔲 |
 
 > More POCs added weekly — see [content-plan.md](content-plan.md) for the full roadmap.
 
@@ -28,11 +28,17 @@ cd poc/day-01-openapi-test-generator
 #    Replace YOUR_GEMINI_API_KEY_HERE
 #    Free key: https://aistudio.google.com/apikey
 
-# 2. Build and run
-mvn compile exec:java -Dexec.mainClass="com.practice.agent.OpenApiTestGenerator"
+# 2. Set your Swagger URL (or keep the Petstore demo)
+#    swagger.url=https://petstore.swagger.io/v2/swagger.json
 
-# 3. Check output
-cat generated-tests/GeneratedApiTests.java
+# 3. Choose test style: bdd or tdd
+#    test.style=bdd
+
+# 4. Run
+mvn compile exec:java
+
+# Check output
+ls generated-tests/bdd/
 ```
 
 ---
@@ -41,21 +47,26 @@ cat generated-tests/GeneratedApiTests.java
 
 ```
 ├── content-plan.md          # Full 30-day LinkedIn content roadmap
-├── poc/
-│   └── day-01-openapi-test-generator/
-│       ├── pom.xml
-│       ├── specs/           # Input: OpenAPI YAML/JSON specs
-│       ├── generated-tests/ # Output: AI-generated Java test classes (gitignored)
-│       └── src/main/java/com/practice/agent/
-│           ├── OpenApiTestGenerator.java   # Entry point
-│           ├── GeminiClient.java           # Gemini API integration
-│           └── SpecReader.java             # Spec file loader
+└── poc/
+    └── day-01-openapi-test-generator/
+        ├── pom.xml
+        ├── specs/                     # Sample OpenAPI specs
+        ├── docs/ARCHITECTURE.md       # Full architecture guide
+        ├── generated-tests/           # AI-generated output (gitignored)
+        └── src/main/java/com/practice/
+            ├── Main.java
+            ├── agents/                # OrchestratorAgent, BDDGeneratorAgent, TDDGeneratorAgent, ...
+            ├── skills/                # GeminiClientSkill, SwaggerFetcherSkill, FileWriterSkill
+            ├── instructions/          # Prompt builders for each artifact type
+            ├── rules/                 # ConfigValidator, GenerationRules
+            ├── config/                # AgentConfig
+            └── model/                 # SpecSummary, GeneratedFile
 ```
 
 ---
 
 ## Prerequisites
 
-- Java 17+
+- Java 11+
 - Maven 3.8+
 - Gemini API key ([free at aistudio.google.com](https://aistudio.google.com/apikey))
